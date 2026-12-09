@@ -30,20 +30,43 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: React 19 with TypeScript, `useState` and `useEffect` for data fetching. Each page component follows the pattern: loading state → error state → empty state → success state. Accessible UI with `role="status"` for loading and `role="alert"` for errors. Bootstrap for styling.
+- Logic tier decision: Express services with explicit TypeScript types. Validation happens in services before database operations to return 4xx errors, never 5xx from cast errors. `isValidObjectId()` regex check prevents Mongoose casting failures. Services return plain objects mapped to DTOs for JSON serialization.
+- Data tier decision: Mongoose schemas with required field validation. User, Team, Activity, Workout models. Activity and Workout use computed fields (points, occurredAt) set server-side. Seed script uses idempotent upserts to preserve existing data and reconcile fixture changes.
+- Activity tracking approach: POST accepts userId, teamId, type, minutes. Service validates ObjectId formats, checks referential integrity, computes points (1:1 ratio with minutes), sets occurredAt to current date. GET lists all activities. Both return serialized objects with ObjectIds converted to strings.
+- Team management approach: POST accepts name, mascot, members array. Service validates name is required, rejects with 400 if missing. GET lists teams with populated members. Teams support adding members via members array in create request or manual updates.
+- Leaderboard approach: MongoDB aggregation pipeline groups activities by team, sums points, sorts descending, looks up team names, adds rank index. Returns leaderboard as array of {teamName, totalPoints, rank}.
+- Workout suggestions approach: GET by userEmail (URL-decoded). Looks up user by email, fetches last 5 activities to identify focus (run → endurance, strength → strength, cycle → endurance). Finds workouts matching focus. Returns suggestions with computed reason field explaining the recommendation.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
+  - **Result: 5/5 tests passing** ✅
+  - Validates User (name, email, fitnessGoal required), Team (name, mascot required), Activity (user, team, type, minutes, points, occurredAt required), Workout (focus, minutes, difficulty required)
+  - Verifies seed idempotency and fixture reconciliation
+
 - API command: `npm run test:api --prefix octofit-tracker/backend`
+  - **Result: 4/4 tests passing** ✅
+  - Activity creation with validation (rejects non-existent or malformed IDs with 4xx, never 5xx)
+  - Activity listing with computed points
+  - Team creation with member management
+  - Leaderboard aggregation and ranking
+  - Workout suggestions with pattern matching and reason generation
+
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
+  - **Result: 15/15 tests passing** ✅
+  - Activities page: Fetch, loading/empty/error states, table display
+  - Teams page: Team cards with member lists
+  - Leaderboard page: Ranked teams table
+  - Workout suggestions page: User email input, suggestions display
+  - All pages use accessible roles (status/alert) and Bootstrap styling
+
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
+  - **Result: Success** ✅
+  - TypeScript compiles with no errors (tsc --noEmit)
+
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+  - **Result: Success** ✅
+  - Vite builds to dist/ (266KB JS, 230KB CSS, 0.36KB HTML), gzipped to 83KB JS
