@@ -6,7 +6,7 @@ export async function listActivities() {
 }
 
 export async function createActivity(input: unknown) {
-  const body = input as Record<string, unknown>;
+  const body = (input ?? {}) as Record<string, unknown>;
   
   // Validate required fields
   if (!body.userId || !body.teamId || !body.type || body.minutes === undefined) {
@@ -52,7 +52,7 @@ export async function listTeams() {
 }
 
 export async function createTeam(input: unknown) {
-  const body = input as Record<string, unknown>;
+  const body = (input ?? {}) as Record<string, unknown>;
   
   // Validate required fields
   if (!body.name) {
@@ -110,11 +110,8 @@ export async function getLeaderboard() {
 }
 
 export async function suggestWorkouts(userEmail: string) {
-  // Decode URL-encoded email
-  const decodedEmail = decodeURIComponent(userEmail);
-
-  // Find user by email
-  const user = await User.findOne({ email: decodedEmail });
+  // Express has already decoded the route parameter
+  const user = await User.findOne({ email: userEmail });
   
   if (!user) {
     throw Object.assign(new Error('User not found'), { status: 404 });
