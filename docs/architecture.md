@@ -48,7 +48,7 @@ Results last rerun on 2026-12-09 (UTC). Record the commands you run and what eac
   - Verifies seed idempotency and fixture reconciliation
 
 - API command: `npm run test:api --prefix octofit-tracker/backend`
-  - **Result (2026-12-09): 4 tests passed** ✅
+  - **Result (rerun 2026-12-09 10:18 UTC): 4 tests passed** ✅
   - Activity creation with validation (rejects non-existent or malformed IDs with 4xx, never 5xx)
   - Activity listing with computed points
   - Team creation with member management
