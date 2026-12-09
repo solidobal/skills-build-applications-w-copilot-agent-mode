@@ -17,7 +17,7 @@ type ApiResponse = {
 export default function Workouts() {
   const [userEmail, setUserEmail] = useState('mona@example.com');
   const [suggestions, setSuggestions] = useState<Workout[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

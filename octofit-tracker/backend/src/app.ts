@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express from 'express';
+import mongoose from 'mongoose';
 import { apiRouter } from './routes/api.js';
 
 export function createApp() {
@@ -9,7 +10,7 @@ export function createApp() {
   app.get('/health', (_request, response) => response.json({ ok: true }));
   app.use('/api', apiRouter);
   app.use((error: Error & { status?: number }, _request: express.Request, response: express.Response, _next: express.NextFunction) => {
-    response.status(error.status ?? 500).json({ error: error.message });
+    response.status(error.status ?? (error instanceof mongoose.Error.ValidationError ? 400 : 500)).json({ error: error.message });
   });
   return app;
 }
