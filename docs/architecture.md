@@ -40,15 +40,15 @@ Record your plan here before editing code.
 
 ## Test plan
 
-Record the commands you run and what each failure means.
+Results last rerun on 2026-12-09 (UTC). Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-  - **Result: 5/5 tests passing** ✅
+  - **Result (2026-12-09): 5 tests passed** ✅
   - Validates User (name, email, fitnessGoal required), Team (name, mascot required), Activity (user, team, type, minutes, points, occurredAt required), Workout (focus, minutes, difficulty required)
   - Verifies seed idempotency and fixture reconciliation
 
 - API command: `npm run test:api --prefix octofit-tracker/backend`
-  - **Result: 4/4 tests passing** ✅
+  - **Result (2026-12-09): 4 tests passed** ✅
   - Activity creation with validation (rejects non-existent or malformed IDs with 4xx, never 5xx)
   - Activity listing with computed points
   - Team creation with member management
@@ -56,7 +56,7 @@ Record the commands you run and what each failure means.
   - Workout suggestions with pattern matching and reason generation
 
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
-  - **Result: 15/15 tests passing** ✅
+  - **Result (2026-12-09): 15 tests passed** ✅
   - Activities page: Fetch, loading/empty/error states, table display
   - Teams page: Team cards with member lists
   - Leaderboard page: Ranked teams table
@@ -64,9 +64,9 @@ Record the commands you run and what each failure means.
   - All pages use accessible roles (status/alert) and Bootstrap styling
 
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
-  - **Result: Success** ✅
+  - **Result (2026-12-09): Success** ✅
   - TypeScript compiles with no errors (tsc --noEmit)
 
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
-  - **Result: Success** ✅
-  - Vite builds to dist/ (266KB JS, 230KB CSS, 0.36KB HTML), gzipped to 83KB JS
+  - **Result (2026-12-09): Success** ✅
+  - Vite builds to dist/: 266.29 kB JS (83.92 kB gzipped), 230.06 kB CSS (30.68 kB gzipped), and 0.36 kB HTML (0.26 kB gzipped).
